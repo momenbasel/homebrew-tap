@@ -14,7 +14,8 @@ cask "puremac" do
   # Refresh LaunchServices so the Dock/Launchpad icon updates immediately on
   # (re)install instead of showing a stale cached icon (issue #111).
   postflight_steps do
-    run "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister",
+    run "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/" \
+        "LaunchServices.framework/Versions/A/Support/lsregister",
         args: ["-f", "{{appdir}}/PureMac.app"]
   end
 
