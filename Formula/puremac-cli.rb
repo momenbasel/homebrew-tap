@@ -5,6 +5,12 @@ class PuremacCli < Formula
   sha256 "c4ae4ae7fb04a7d02b73d9f95a578ebf4c2f3636985d4966581818d3d8d5bcb2"
   license "MIT"
 
+  livecheck do
+    url :stable
+    regex(/^cli-v(\d+(?:\.\d+)+)$/i)
+    strategy :github_releases
+  end
+
   depends_on macos: :big_sur
 
   def install

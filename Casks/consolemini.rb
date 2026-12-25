@@ -16,6 +16,11 @@ cask "consolemini" do
   desc "Living-room retro and PlayStation console launcher"
   homepage "https://github.com/momenbasel/ConsoleMini"
 
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
   depends_on macos: :big_sur
 
   app "ConsoleMini.app"

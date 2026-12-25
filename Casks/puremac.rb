@@ -7,6 +7,12 @@ cask "puremac" do
   desc "Open-source application manager and system cleaner"
   homepage "https://github.com/momenbasel/PureMac"
 
+  livecheck do
+    url :url
+    regex(/^v(\d+(?:\.\d+)+)$/i)
+    strategy :github_releases
+  end
+
   depends_on macos: :ventura
 
   app "PureMac.app"
